@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{OPERATOR}} - 여행 앱을 만드는 회사</title>
+<meta name="description" content="{{OPERATOR}}는 여행 앱 '여행 가이드'를 만듭니다">
+<link rel="icon" href="{{BASE}}/company/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE}}/style.css">
+</head>
+<body class="wide company">
+<header>
+  <a class="brand" href="{{BASE}}/company/">{{OPERATOR}}</a>
+  <nav aria-label="주요 메뉴">
+    <a href="#product">제품</a>
+    <a href="#principles">원칙</a>
+    <a href="#contact">문의</a>
+  </nav>
+</header>
+<main>
+  <section class="statement">
+    <h1>낯선 곳에서도<br>덜 헤매는 여행을 만듭니다</h1>
+    <p class="lead">{{OPERATOR}}는 여행 앱을 만드는 회사입니다. 계획할 때보다 길 위에 있을 때 더 쓸모 있는 앱을 목표로 합니다.</p>
+  </section>
+
+  <section id="product" class="feature">
+    <img class="screen" src="{{BASE}}/img/plan.png" width="540" height="830" alt="여행 가이드 앱의 하루 일정 화면">
+    <div>
+      <h2>여행 가이드</h2>
+      <p>숙소를 기준으로 갈 곳을 고르고, 이동 방법을 비교하고, 하루 일정을 따라가는 앱입니다.</p>
+      <p>Android와 iPhone용으로 개발 중입니다.</p>
+      <p><a class="button" href="{{BASE}}/">여행 가이드 살펴보기</a></p>
+    </div>
+  </section>
+
+  <section id="principles">
+    <h2>만들 때 지키는 것</h2>
+    <dl class="facts">
+      <div><dt>인터넷이 없어도</dt><dd>일정과 회화 카드는 휴대폰에 저장해 연결이 끊겨도 볼 수 있게 합니다.</dd></div>
+      <div><dt>예상은 예상이라고</dt><dd>요금과 이동 시간은 실제와 다를 수 있어 예상값임을 표시합니다.</dd></div>
+      <div><dt>필요한 정보만</dt><dd>로그인 없이 쓸 수 있는 기능에는 로그인을 요구하지 않습니다. 개인정보를 팔거나 광고에 쓰지 않습니다.</dd></div>
+    </dl>
+  </section>
+
+  <section id="contact" class="card">
+    <h2>문의</h2>
+    <p>{{CONTACT}}</p>
+<!-- if:email -->
+<!-- else -->
+    <p>누구나 볼 수 있는 게시판입니다. 전화번호나 이메일 같은 개인정보는 적지 마세요.</p>
+<!-- end -->
+  </section>
+</main>
+<footer><p>{{OPERATOR}}</p></footer>
+</body>
+</html>
