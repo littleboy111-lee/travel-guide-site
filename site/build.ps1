@@ -33,6 +33,9 @@ $contact = if ($hasEmail) {
 $csp = '<meta http-equiv="Content-Security-Policy" content="default-src ''none''; style-src ''self''; ' +
     'img-src ''self''; base-uri ''none''; form-action ''none''">' + "`n" +
     '<meta name="referrer" content="no-referrer">'
+# The operator page runs one script of its own and calls the app server.
+$adminCsp = $csp.Replace("default-src 'none'; ", "default-src 'none'; script-src 'self'; " +
+    "connect-src https://azcqveebyvkprggiwexp.supabase.co; ")
 $flags = @{ email = $hasEmail; draft = [bool]$config.draft }
 
 foreach ($file in Get-ChildItem $out -Filter *.html -Recurse) {
@@ -43,7 +46,8 @@ foreach ($file in Get-ChildItem $out -Filter *.html -Recurse) {
         $text = [regex]::Replace($text,
             "(?s)<!-- if:$name -->(.*?)<!-- else -->(.*?)<!-- end -->", $keep)
     }
-    $text = $text.Replace('<meta charset="utf-8">', "<meta charset=`"utf-8`">`n$csp")
+    $policy = if ($file.Directory.Name -eq 'admin') { $adminCsp } else { $csp }
+    $text = $text.Replace('<meta charset="utf-8">', "<meta charset=`"utf-8`">`n$policy")
     $text = $text.Replace('{{EMAIL}}', $config.email).Replace('{{CONTACT}}', $contact)
     $text = $text.Replace('{{OPERATOR}}', $operator).Replace('{{DATE}}', $config.date)
     $text = $text.Replace('{{BASE}}', $config.base)

@@ -257,3 +257,83 @@ a:focus-visible {
     --brand: #eef1f5;
   }
 }
+
+/* Operator page */
+[hidden] {
+  display: none !important;
+}
+
+.admin label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.admin input,
+.admin select,
+.admin textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin button {
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.admin button.button {
+  border: 0;
+}
+
+.admin button.plain,
+.admin .chips button {
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.admin .chips button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.toolbar,
+.chips,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.toolbar {
+  justify-content: space-between;
+}
+
+.message {
+  white-space: pre-wrap;
+}
+
+.notice {
+  padding: 12px 16px;
+  border: 1px solid var(--brand);
+  border-radius: 12px;
+}
