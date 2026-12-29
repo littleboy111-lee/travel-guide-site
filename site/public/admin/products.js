@@ -7,6 +7,9 @@ const ONOFF = [[null, '전체'], [true, '켜짐'], [false, '꺼짐']];
 const spotNames = new Map(SPOTS.map(([id, , name]) => [id, name]));
 const spotByLabel = new Map(SPOTS.map(([id, region, name]) => [`${name} (${region})`, { id, region }]));
 
+const PAGE = 1000; // The server returns at most this many rows per request.
+const SHOWN = 100;
+
 let offers = [];
 let brandLabels = new Map();
 let onoff = null;
@@ -19,13 +22,22 @@ function clearProducts() {
   $('add-result').textContent = '';
 }
 
+async function allOffers() {
+  const rows = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const page = await rpc(`admin_affiliate_offers?limit=${PAGE}&offset=${offset}`, {});
+    rows.push(...page);
+    if (page.length < PAGE) return rows;
+  }
+}
+
 async function loadProducts() {
   const mine = ++productRun;
   $('products').replaceChildren(el('p', '불러오는 중', 'meta'));
   try {
     const [brands, rows] = [
       await rpc('admin_affiliate_brands', {}),
-      await rpc('admin_affiliate_offers', {}),
+      await allOffers(),
     ];
     if (mine !== productRun) return;
     notice('');
@@ -49,8 +61,9 @@ function renderProducts() {
     return text.toLowerCase().includes(words);
   });
   const on = offers.filter((o) => o.enabled).length;
-  $('product-count').textContent = `전체 ${offers.length}개 · 켜짐 ${on}개 · 보이는 것 ${shown.length}개`;
-  $('products').replaceChildren(...shown.map(productCard));
+  $('product-count').textContent = `전체 ${offers.length}개 · 켜짐 ${on}개 · 조건에 맞는 것 ${shown.length}개`
+    + (shown.length > SHOWN ? ` (앞의 ${SHOWN}개만 보여요. 검색으로 좁혀 주세요)` : '');
+  $('products').replaceChildren(...shown.slice(0, SHOWN).map(productCard));
 }
 
 /** yyyy-MM-dd in Korea time, or ''. */
