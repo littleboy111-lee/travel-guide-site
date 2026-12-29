@@ -337,3 +337,13 @@ a:focus-visible {
   border: 1px solid var(--brand);
   border-radius: 12px;
 }
+
+.admin label.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin label.check input {
+  width: auto;
+}
