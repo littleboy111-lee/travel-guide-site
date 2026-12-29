@@ -36,6 +36,16 @@ $csp = '<meta http-equiv="Content-Security-Policy" content="default-src ''none''
 # The operator page runs one script of its own and calls the app server.
 $adminCsp = $csp.Replace("default-src 'none'; ", "default-src 'none'; script-src 'self'; " +
     "connect-src https://azcqveebyvkprggiwexp.supabase.co; ")
+# Only the home page runs the Travelpayouts script. The inline loader is allowed by
+# its hash (browsers hash it with LF line ends), so any other inline script is blocked.
+$homeFile = Join-Path $out 'index.html'
+$homeText = [IO.File]::ReadAllText($homeFile, $utf8).Replace("`r`n", "`n")
+$inline = [regex]::Matches($homeText, '(?s)<script[^>]*>(.*?)</script>')
+if ($inline.Count -ne 1) { throw 'index.html: expected exactly one script' }
+$sha = [System.Security.Cryptography.SHA256]::Create()
+$hash = [Convert]::ToBase64String($sha.ComputeHash($utf8.GetBytes($inline[0].Groups[1].Value)))
+$homeCsp = $csp.Replace("default-src 'none'; ", "default-src 'none'; " +
+    "script-src 'sha256-$hash' https://tpembars.com; connect-src https://tpembars.com; ")
 $flags = @{ email = $hasEmail; draft = [bool]$config.draft }
 
 foreach ($file in Get-ChildItem $out -Filter *.html -Recurse) {
@@ -46,7 +56,8 @@ foreach ($file in Get-ChildItem $out -Filter *.html -Recurse) {
         $text = [regex]::Replace($text,
             "(?s)<!-- if:$name -->(.*?)<!-- else -->(.*?)<!-- end -->", $keep)
     }
-    $policy = if ($file.Directory.Name -eq 'admin') { $adminCsp } else { $csp }
+    $policy = if ($file.Directory.Name -eq 'admin') { $adminCsp }
+        elseif ($file.FullName -eq $homeFile) { $homeCsp } else { $csp }
     $text = $text.Replace('<meta charset="utf-8">', "<meta charset=`"utf-8`">`n$policy")
     $text = $text.Replace('{{EMAIL}}', $config.email).Replace('{{CONTACT}}', $contact)
     $text = $text.Replace('{{OPERATOR}}', $operator).Replace('{{DATE}}', $config.date)

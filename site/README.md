@@ -28,6 +28,6 @@
 
 `main`에 병합하면 `.github/workflows/deploy-site.yml`이 자동으로 올린다. 미리 확인하려면 `powershell -ExecutionPolicy Bypass -File site\build.ps1`을 실행하고 `build/site`를 본다. 끊긴 링크가 있으면 빌드가 실패한다.
 
-- 외부 글꼴·스크립트를 추가하지 않는다. GitHub Pages는 응답 헤더를 바꿀 수 없어 보안 정책(CSP)은 meta 태그로 넣는다. 다른 사이트의 프레임 안에 표시되는 것은 막지 못한다.
+- 외부 글꼴·스크립트를 추가하지 않는다. 예외는 첫 화면(`index.html`)의 Travelpayouts 스크립트 하나이며, `build.ps1`이 그 페이지에서만 허용한다. 운영자 페이지(`/admin/`)에는 절대 넣지 않는다. GitHub Pages는 응답 헤더를 바꿀 수 없어 보안 정책(CSP)은 meta 태그로 넣는다. 다른 사이트의 프레임 안에 표시되는 것은 막지 못한다.
 - 앱이 다루는 정보가 바뀌면 처리방침도 함께 고친다. 특히 AI, 포인트, 소셜 로그인, 계정 삭제 기능을 켜거나 추가할 때 확인한다.
 - 약관과 처리방침은 초안이다. 출시 전에 전문가 검토가 필요하다.
