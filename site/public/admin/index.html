@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>요청 관리 - 여행 가이드</title>
+<title>운영 관리 - 여행 가이드</title>
 <link rel="icon" href="{{BASE}}/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{BASE}}/style.css">
 <script src="{{BASE}}/admin/admin.js" defer></script>
+<script src="{{BASE}}/admin/spots.js" defer></script>
+<script src="{{BASE}}/admin/products.js" defer></script>
 </head>
 <body class="admin">
 <header>
@@ -15,7 +17,7 @@
   <button type="button" id="logout" class="plain" hidden>로그아웃</button>
 </header>
 <main>
-  <h1>보완·수정 요청 관리</h1>
+  <h1>운영 관리</h1>
   <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
   <noscript><p class="notice">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
 
@@ -36,12 +38,38 @@
   </form>
 
   <section id="board" hidden>
+    <div class="chips" role="group" aria-label="메뉴">
+      <button type="button" id="tab-feedback" aria-pressed="true">보완·수정 요청</button>
+      <button type="button" id="tab-catalog" aria-pressed="false">예약 상품</button>
+    </div>
+    <div id="view-feedback">
     <div class="toolbar">
       <div id="filters" class="chips" role="group" aria-label="상태"></div>
       <button type="button" id="reload" class="plain">새로고침</button>
     </div>
     <div id="list"></div>
     <button type="button" id="more" class="plain" hidden>더 보기</button>
+    </div>
+    <div id="view-catalog" hidden>
+      <form id="add" class="card">
+        <h2>상품 추가</h2>
+        <p>제휴 사이트에서 만든 링크를 등록합니다. 상품 이름은 제휴 사이트에 적힌 그대로 넣고, 추가한 상품은 꺼진 상태입니다.</p>
+        <label>제휴사<select id="add-brand" required></select></label>
+        <label>장소 (지역 전체라면 비움)<input id="add-spot" list="spot-list" autocomplete="off"></label>
+        <datalist id="spot-list"></datalist>
+        <label>지역 코드<input id="add-region" placeholder="KR-JEJU" minlength="2" maxlength="40" required></label>
+        <label>상품 이름<input id="add-title" maxlength="80" required></label>
+        <label>링크<input id="add-url" type="url" placeholder="https://myrealt.rip/..." maxlength="2000" required></label>
+        <div class="actions"><button type="submit" class="button">추가</button><span id="add-result" class="meta" role="status"></span></div>
+      </form>
+      <div class="toolbar">
+        <div id="product-filters" class="chips" role="group" aria-label="표시 상태"></div>
+        <button type="button" id="product-reload" class="plain">새로고침</button>
+      </div>
+      <label>검색 (상품·장소·지역)<input id="product-search" type="search" autocomplete="off"></label>
+      <p id="product-count" class="meta" role="status"></p>
+      <div id="products"></div>
+    </div>
   </section>
 </main>
 </body>

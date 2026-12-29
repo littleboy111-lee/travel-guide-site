@@ -78,6 +78,11 @@ async function post(path, body) {
   if (detail.includes('feedback_not_admin')) throw new Error('운영자 계정이 아니에요.');
   if (detail.includes('feedback_not_found')) throw new Error('이미 지워진 요청이에요.');
   if (detail.includes('feedback_invalid')) throw new Error('답변은 1,000자 이하로 적어 주세요.');
+  if (detail.includes('affiliate_not_admin')) throw new Error('운영자 계정이 아니에요.');
+  if (detail.includes('affiliate_bad_url')) throw new Error('링크 주소가 고른 제휴사의 https 주소가 아니에요.');
+  if (detail.includes('affiliate_duplicate')) throw new Error('이미 등록한 상품이에요.');
+  if (detail.includes('affiliate_not_found')) throw new Error('이미 지워진 상품이에요.');
+  if (detail.includes('affiliate_invalid')) throw new Error('지역 코드와 상품 이름(80자 이하)을 확인해 주세요.');
   if (response.status === 401 && token) {
     signedOut();
     throw new Error('로그인 시간이 지났어요. 다시 로그인해 주세요.');
@@ -93,6 +98,7 @@ function signedOut() {
   generation += 1;
   $('list').replaceChildren();
   $('password').value = '';
+  if (typeof clearProducts === 'function') clearProducts();
   show('login');
 }
 
