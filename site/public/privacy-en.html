@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Travel Guide</title>
+<meta name="description" content="What personal data the Travel Guide app handles and how long it is kept">
+<link rel="icon" href="{{BASE}}/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE}}/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{BASE}}/">Travel Guide</a>
+  <nav aria-label="Documents">
+    <a href="{{BASE}}/privacy-en" aria-current="page">Privacy Policy</a>
+    <a href="{{BASE}}/terms-en">Terms of Use</a>
+    <a href="{{BASE}}/account-deletion-en">Account deletion</a>
+    <a href="{{BASE}}/privacy" lang="ko">한국어</a>
+  </nav>
+</header>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="meta"><!-- if:draft -->Draft (not yet in effect), written {{DATE}}<!-- else -->Effective {{DATE}}<!-- end --> · Operator: {{OPERATOR}}</p>
+  <p>This is a translation. If it differs from the Korean version, the Korean version applies.</p>
+
+  <div class="card">
+    <strong>Summary</strong>
+    <ul>
+      <li>You can use the app without signing in. Trips and movement records are stored only on your phone.</li>
+      <li>If you create an account, we keep your sign-in details (email, or the user number of your social account) and your nickname on the server.</li>
+      <li>Locations needed for directions and place search are passed to outside services, but we do not store them on our server.</li>
+      <li>We do not sell personal data received in the app or use it for advertising. This website loads an outside script for affiliate links (section 4).</li>
+    </ul>
+  </div>
+
+  <h2>1. What we collect and why</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Data</th><th>Purpose</th><th>Kept for</th></tr></thead>
+      <tbody>
+        <tr><td>Sign-up by email: email, password (protected) <strong>required</strong></td><td>Sign-up, sign-in, identity check</td><td>Until account deletion is complete</td></tr>
+        <tr><td>Sign-up with Kakao or Naver: user number from that service <strong>required</strong></td><td>Sign-up, sign-in, identity check</td><td>Until account deletion is complete</td></tr>
+        <tr><td>Sign-up with Google or Apple: user number and email from that service <strong>required</strong>, plus the name and profile picture address the service sends along</td><td>Sign-up, sign-in, identity check. The app does not use the name or picture</td><td>Until account deletion is complete</td></tr>
+        <tr><td>Record of consent to the terms and privacy policy (document version, time)</td><td>Proof of consent</td><td>Until account deletion is complete</td></tr>
+        <tr><td>Nickname <strong>required</strong>; name and birth year <strong>optional</strong></td><td>Showing your profile</td><td>Until account deletion is complete</td></tr>
+        <tr><td>Number of AI feature uses (if used)</td><td>Daily and monthly limits</td><td>Until account deletion. May remain anonymously afterwards</td></tr>
+        <tr><td>Feedback (if you send it): type, screen name, your text, app version, phone type (Android or iPhone). Not linked to your account</td><td>Fixing and improving the app</td><td>1 year. Deleted when a new report arrives after that</td></tr>
+        <tr><td>IP address, access records</td><td>Blocking excessive requests, checking failures</td><td>The server provider's retention period</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>You can use the service without entering optional items.</p>
+
+  <h2>2. Data stored only on your phone</h2>
+  <p>Trips, lodging, plans, saved places, emergency contacts and movement records are stored on your phone and not on our server. Only the coordinates needed for directions or search are passed on, as described in section 3. Movement records are deleted after 30 days by default. You can change the period or delete them at once in the app's profile.</p>
+
+  <h2>3. Location</h2>
+  <ul>
+    <li>The app uses your phone's location to show where you are on the map and to confirm arrivals. Other features work without this permission.</li>
+    <li>For directions, place search and nearby activities, the coordinates the feature needs (start, destination, lodging and so on) are passed through our server to the outside services below. Our server does not store or log them, or send them together with account data.</li>
+    <li>AI search around your current location is used only if you agree separately, with the position reduced to about 1 km. It is sent to the Korea Tourism Organization to find nearby places, not to the AI provider.</li>
+  </ul>
+
+  <h2>4. What is passed to outside services</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Recipient</th><th>Data</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Kakao, Kakao Mobility</td><td>Search words, coordinates</td><td>Place search and road routes in Korea</td></tr>
+        <tr><td>Google</td><td>Search words, coordinates</td><td>Place and activity search abroad, routes, maps</td></tr>
+        <tr><td>ODsay, SK Open API</td><td>Start and destination coordinates</td><td>Transit and walking routes</td></tr>
+        <tr><td>Korea Tourism Organization</td><td>Search words, coordinates</td><td>Tourist information</td></tr>
+        <tr><td>Naver</td><td>Area shown on the map</td><td>Maps in Korea</td></tr>
+        <tr><td>Google or Anthropic (only if you agreed to AI features)</td><td>Travel region, tastes, number of people, notes and search sentences you typed</td><td>AI suggestions and search</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When you open a map screen, the map provider may receive your IP address and device information directly. Exchange rates, travel advisories and weather are data our server fetched from public agencies; no user data is sent for them.</p>
+
+  <p>The pages of this website load a script from the affiliate link service Travelpayouts. When you open a page, Travelpayouts may directly receive your IP address, browser information, and the page address and content. The app's account, trip and location data are not passed to it.</p>
+
+  <h2>5. Processors and transfers abroad</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Recipient</th><th>Country</th><th>Data and purpose</th><th>When and how</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase</td><td>Ireland (server location)</td><td>Keeping the data in section 1, handling sign-in</td><td>Sent over an encrypted connection when you sign up, sign in, use the service or send a report</td></tr>
+        <tr><td>Google, Anthropic</td><td>United States and others</td><td>Search, route and AI results from the data in section 4</td><td>Sent over an encrypted connection when you use the feature</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>If you do not want account data kept abroad, you can use the app without signing up.</p>
+
+  <h2>6. Deletion</h2>
+  <p>When you ask to delete your account, we check your identity and delete the account data after a 1-year grace period. You can cancel during that period. See <a href="{{BASE}}/account-deletion-en">Account deletion</a> for how to ask. Data that the law requires us to keep is stored separately for that period only.</p>
+
+  <h2>7. Your rights</h2>
+  <p>You can ask to see, correct or delete your personal data, or to stop its processing. You can withdraw consent for AI features and location at any time in the app or your phone settings. <!-- if:email -->Send requests to the email below.<!-- else -->An email for private requests will be posted on this page before release.<!-- end --></p>
+
+  <h2>8. Children</h2>
+  <p>We do not accept sign-ups from children under 14. Accounts found to belong to them are deleted.</p>
+
+  <h2>9. Safeguards</h2>
+  <ul>
+    <li>Connections are encrypted, and passwords are stored in a form that cannot be read back.</li>
+    <li>The server restricts access so users cannot see each other's data.</li>
+    <li>Sign-in data and emergency contacts are kept in the phone's secure storage.</li>
+  </ul>
+
+  <h2>10. Contact and remedies</h2>
+  <p>Privacy officer: {{OPERATOR}}<br>Contact: {{CONTACT}}</p>
+<!-- if:email --><!-- else -->
+  <p>GitHub inquiries are visible to everyone. Do not include personal data.</p>
+<!-- end -->
+  <p>In Korea you can also contact the Personal Information Dispute Mediation Committee (1833-6972), the Privacy Infringement Report Center (118) or the National Police Agency (182).</p>
+
+  <h2>11. Changes</h2>
+  <p>Changes are announced on this page from 7 days before they take effect, or 30 days before for changes important to users.</p>
+</main>
+<footer>Contact: {{CONTACT}}</footer>
+</body>
+</html>
